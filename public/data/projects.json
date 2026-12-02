@@ -19,16 +19,34 @@
     },
     {
       "title": "Copilote de ciblage causal — uplift & agent LLM",
-      "description": "Copilote qui répond en langage naturel à « qui contacter, avec quel e-mail, pour quel budget ? ». Il estime l'effet causal réel de chaque e-mail, client par client (uplift ; méta-learners S/T/X/DR codés à la main, et inférence causale même sans A/B test via AIPW doublement robuste), puis optimise l'allocation du budget (relaxation lagrangienne codée, avec borne d'optimalité prouvée — 1 M de clients en ~6 s). Un agent LangGraph comprend la demande, choisit lui-même ses outils pour les analyses en plusieurs étapes, demande confirmation avant toute action et explique les résultats : chaque chiffre et chaque verdict sont vérifiés avant affichage, le LLM ne calcule jamais. Industrialisé (tests pytest, MLflow, Docker, CI/CD GitHub Actions) et déployé en agent interactif sur Azure Container Apps.",
+      "description": "Copilote qui répond en langage naturel à « qui contacter, avec quel e-mail, pour quel budget ? » : effet causal de chaque e-mail estimé client par client, allocation optimale du budget et agent LangGraph qui vérifie chaque chiffre.",
+      "points": [
+        "Ciblage marketing sous budget sur un essai randomisé réel (Hillstrom, 64 000 clients) : viser les clients que l'e-mail fait réellement agir, pas ceux qui auraient agi de toute façon.",
+        "Uplift : effet causal de chaque e-mail estimé client par client, avec des méta-learners S/T/X/DR codés à la main ; inférence causale même sans A/B test grâce à l'AIPW doublement robuste.",
+        "Optimisation de l'allocation par relaxation lagrangienne codée, avec borne d'optimalité prouvée : 1 M de clients en 7 s, à moins de 0,04 % de l'optimum.",
+        "Agent LangGraph : comprend la demande, choisit ses outils pour les analyses en plusieurs étapes, demande une clarification si besoin et une confirmation avant toute action ; chaque chiffre et chaque verdict sont vérifiés avant affichage, le LLM ne calcule jamais.",
+        "Évaluation de l'agent : 97 % d'intentions comprises sur 119 cas, 29 conversations réussies sur 30.",
+        "Industrialisation : tests pytest, MLflow, Docker, CI/CD GitHub Actions, interface marimo, déploiement sur Azure Container Apps ; <a href=\"https://yzyazid8-web.github.io/ciblage-uplift-agents/\" target=\"_blank\" rel=\"noopener\" class=\"text-primary-600 dark:text-primary-400 underline\">vitrine des résultats</a> en ligne."
+      ],
+      "image": "images/ciblage.png",
       "link": "https://github.com/yzyazid8-web/ciblage-uplift-agents",
-      "demo": "https://yzyazid8-web.github.io/ciblage-uplift-agents/",
+      "demo": "https://ciblage-copilote.politebeach-befb1bc3.francecentral.azurecontainerapps.io",
       "technologies": ["Python", "LangGraph", "XGBoost", "SciPy/HiGHS", "FastAPI", "marimo", "MLflow", "Docker", "Azure"],
       "category": {"id": "causal_uplift", "name": "Causalité & Uplift"}
     },
     {
       "title": "Assistant de Maintenance Prédictive — Agent IA embarqué",
-      "description": "Un tableau de bord réactif (marimo) de prédiction du risque de panne de machines-outils (dataset AI4I 2020), avec un agent IA conversationnel greffé dessus. Le moteur est un XGBoost calibré (PR-AUC 0,87 en validation croisée, scoring out-of-fold) expliqué par SHAP. L'agent à outils (Pydantic AI) l'interroge en direct (risque, SHAP, what-if), diagnostique les causes via un knowledge graph FMEA (GraphRAG), garde une mémoire épisodique des diagnostics, filtre les entrées (guardrails) et est évalué par un LLM-juge. Couche MLOps : détection de dérive, promotion champion/challenger, suivi MLflow. Industrialisé de bout en bout : image Docker autonome, CI/CD GitHub Actions (lint, typage, tests, build + smoke test) et déploiement en ligne sur Azure Container Apps.",
-      "image": "images/Agent_IA.png",
+      "description": "Tableau de bord marimo qui estime le risque de panne de machines-outils (XGBoost calibré, SHAP), avec un agent IA à outils, un GraphRAG sur un corpus de maintenance et une chaîne MLOps complète, déployé sur Azure.",
+      "points": [
+        "Risque de panne de machines-outils (AI4I 2020, 10 000 relevés) : XGBoost calibré, PR-AUC 0,87 en validation croisée avec scoring out-of-fold, seuil d'alerte fixé selon le coût des erreurs.",
+        "Tableau de bord réactif marimo, avec explication des prédictions par SHAP.",
+        "Agent à outils (Pydantic AI) qui interroge le modèle en direct : risque, explications SHAP, scénarios « et si ».",
+        "GraphRAG appris d'un corpus de 18 documents de maintenance (environ 700 entités) par extraction LLM, avec recherche locale et globale ; mémoire épisodique des diagnostics et garde-fous sur les entrées.",
+        "Évaluation de l'agent sur 31 questions de 11 catégories, avec un LLM-juge d'une autre famille.",
+        "MLOps : détection de dérive (PSI, classifieur de domaine), réentraînement champion/challenger, suivi MLflow.",
+        "Industrialisation : image Docker autonome, CI/CD GitHub Actions (lint, typage, tests, build et smoke test), déploiement sur Azure Container Apps."
+      ],
+      "image": "images/maintenance-agent.png",
       "link": "https://github.com/yzyazid8-web/maintenance-agent",
       "demo": "https://maintenance-agent.politebeach-befb1bc3.francecentral.azurecontainerapps.io/",
       "technologies": ["Python", "XGBoost", "Pydantic AI", "SHAP", "marimo", "MLflow", "Docker", "GitHub Actions", "Azure"],
@@ -36,7 +54,13 @@
     },
     {
       "title": "Transformer Encoder from Scratch — Sentiment Analysis",
-      "description": "Implémentation complète d'un Transformer Encoder en PyTorch sans nn.Transformer ni HuggingFace — Multi-Head Attention, Positional Encoding, Layer Normalization codés manuellement. Entraîné sur 20 000 critiques de films IMDb (Accuracy 86.8%, AUC-ROC 0.944) avec correction d'un biais de dataset déséquilibré, early stopping et régularisation. Visualisation interactive des cartes d'attention pour interpréter les décisions du modèle, déployée via une interface Streamlit.",
+      "description": "Transformer Encoder codé à la main en PyTorch (sans nn.Transformer ni Hugging Face) pour l'analyse de sentiment de critiques de films, avec visualisation des cartes d'attention.",
+      "points": [
+        "Implémentation complète d'un Transformer Encoder en PyTorch, sans nn.Transformer ni Hugging Face : Multi-Head Attention, Positional Encoding et Layer Normalization codés manuellement.",
+        "Entraînement sur 20 000 critiques de films IMDb : accuracy de 86,8 %, AUC-ROC de 0,944.",
+        "Correction d'un biais de jeu de données déséquilibré, early stopping et régularisation.",
+        "Visualisation interactive des cartes d'attention pour interpréter les décisions du modèle, dans une interface Streamlit."
+      ],
       "image": "images/transformer.png",
       "link": "https://github.com/yzyazid8-web/transformer-sentiment",
       "technologies": ["PyTorch", "NumPy", "Streamlit", "Matplotlib", "Scikit-learn"],
@@ -44,7 +68,14 @@
     },
     {
       "title": "RAG Juridique Européen",
-      "description": "Chatbot RAG (Retrieval-Augmented Generation) qui répond en langage naturel à des questions sur les grands règlements européens (RGPD, AI Act, DSA, DMA, NIS2), avec citation automatique des sources. Pipeline complet : découpage et indexation des textes réglementaires dans une base vectorielle (ChromaDB), récupération des passages pertinents, puis génération de la réponse par un LLM servi localement (Ollama) — les réponses restent ainsi ancrées dans les textes officiels. Comparaison de deux configurations de génération pour évaluer la qualité et la fidélité des réponses. Déploiement full-stack FastAPI + React.",
+      "description": "Chatbot RAG qui répond aux questions sur les grands règlements européens (RGPD, AI Act, DSA, DMA, NIS2), avec citation automatique des sources.",
+      "points": [
+        "Chatbot qui répond en langage naturel aux questions sur les grands règlements européens : RGPD, AI Act, DSA, DMA, NIS2.",
+        "Pipeline RAG complet : découpage et indexation des textes réglementaires dans une base vectorielle (ChromaDB), récupération des passages pertinents, génération par un LLM servi localement (Ollama).",
+        "Citation automatique des sources : les réponses restent ancrées dans les textes officiels.",
+        "Comparaison de deux configurations de génération pour évaluer la qualité et la fidélité des réponses.",
+        "Application full-stack : API FastAPI et interface React."
+      ],
       "image": "images/RAG.png",
       "link": "https://github.com/yzyazid8-web/rag-eurlex",
       "technologies": ["LangChain", "ChromaDB", "Ollama", "FastAPI", "React"],
@@ -52,7 +83,12 @@
     },
     {
       "title": "Détection de Fraude Bancaire",
-      "description": "Pipeline ML complet de détection de fraude sur le dataset IEEE-CIS (590 000 transactions, 3,5 % de fraudes), dataset sur des données réelle. La détection se fait avec XGBoost optimisé via Optuna + une explication des résultats et facteurs influencant la décision. Déploiement full-stack avec FastAPI + React : score de risque en temps réel, seuil ajustable, historique SQLite et import batch CSV.",
+      "description": "Détection de fraude sur 590 000 transactions réelles (IEEE-CIS) avec XGBoost et SHAP, dans une application FastAPI + React.",
+      "points": [
+        "Pipeline ML complet sur le jeu de données réel IEEE-CIS : 590 000 transactions, dont 3,5 % de fraudes.",
+        "Modèle XGBoost optimisé avec Optuna, et explication des facteurs qui influencent chaque décision avec SHAP.",
+        "Application full-stack FastAPI + React : score de risque en temps réel, seuil ajustable, historique SQLite et import de transactions par lot (CSV)."
+      ],
       "image": "images/fraud.png",
       "link": "https://github.com/yzyazid8-web/fraud-detection",
       "technologies": ["Python", "XGBoost", "Optuna", "SHAP", "FastAPI", "React", "SQLite"],
@@ -60,7 +96,12 @@
     },
     {
       "title": "Estimation des Prix Immobiliers — Île-de-France",
-      "description": "Pipeline ML complet d'estimation des prix immobiliers sur le dataset DVF (Demandes de Valeurs Foncières) en Île-de-France, données officielles des transactions réelles publiées par l'État français. Modèle LightGBM optimisé via Optuna avec analyse des facteurs de prix via SHAP. Déploiement full-stack avec FastAPI + React : estimation en temps réel, carte interactive des prix par commune, historique et explications des prédictions.",
+      "description": "Estimation des prix immobiliers en Île-de-France à partir des transactions officielles (DVF), avec LightGBM, SHAP et une carte interactive des prix.",
+      "points": [
+        "Pipeline ML complet sur les Demandes de Valeurs Foncières (DVF) en Île-de-France : les transactions réelles publiées par l'État.",
+        "Modèle LightGBM optimisé avec Optuna, et analyse des facteurs de prix avec SHAP.",
+        "Application full-stack FastAPI + React : estimation en temps réel, carte interactive des prix par commune, historique et explication de chaque prédiction."
+      ],
       "image": "images/immo.png",
       "link": "https://github.com/yzyazid8-web/immobilier-idf",
       "technologies": ["Python", "LightGBM", "Optuna", "SHAP", "FastAPI", "React"],
