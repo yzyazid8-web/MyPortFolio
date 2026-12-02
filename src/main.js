@@ -629,7 +629,15 @@ function openProjectModal(index) {
       </div>
       <div>
         <h5 class="font-semibold text-gray-900 dark:text-white mb-2">Description</h5>
-        <p class="text-gray-600 dark:text-gray-300">${project.description}</p>
+        ${
+          project.points?.length
+            ? `<ul class="space-y-2">${project.points
+                .map(
+                  (item) => `<li class="flex items-start text-gray-600 dark:text-gray-300"><i class="bx bx-check-circle text-primary-600 dark:text-primary-400 mr-2 mt-1 flex-shrink-0"></i><span>${item}</span></li>`
+                )
+                .join('')}</ul>`
+            : `<p class="text-gray-600 dark:text-gray-300">${project.description}</p>`
+        }
       </div>
       <div>
         <h5 class="font-semibold text-gray-900 dark:text-white mb-3">Technologies utilisees</h5>

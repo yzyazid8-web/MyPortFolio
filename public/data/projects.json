@@ -1,5 +1,23 @@
 [
     {
+      "title": "Ledger Agent — RAG agentique sur les rapports financiers SEC",
+      "description": "Assistant financier qui répond aux questions sur les rapports annuels (10-K) d'entreprises américaines en vérifiant chaque chiffre : sans source, il s'abstient. Agent ReAct (LangGraph), recherche hybride, vérificateur par règles, déployé sur Azure.",
+      "points": [
+        "Assistant qui répond en langage naturel aux questions sur les rapports annuels (10-K) d'entreprises américaines : chaque chiffre est sourcé et vérifié, sinon l'agent s'abstient.",
+        "Agent ReAct (LangGraph) qui choisit lui-même ses outils : recherche hybride dans 30 000 extraits de rapports (Qdrant + BM25, fusion RRF), chiffres officiels XBRL de la SEC, calculatrice aux entrées contrôlées.",
+        "Vérificateur par règles : chaque nombre de la réponse doit venir d'une preuve ou d'un calcul, avec le bon signe ; le LLM ne calcule jamais.",
+        "Conversation : les questions de suivi (« et en 2019 ? ») sont reformulées en question autonome ; graphique d'évolution dont chaque point est relié à sa source.",
+        "Évaluation sur FinanceBench face à un RAG classique et à un workflow à étapes fixes (intervalles de confiance, tests de McNemar).",
+        "Industrialisation : API FastAPI en streaming, interface Next.js qui montre le raisonnement de l'agent et les sources citées, Docker, CI/CD GitHub Actions, déploiement continu sur Azure Container Apps.",
+        "Suivi en production avec Langfuse (LLMOps) : traces, tokens et abstentions, sans aucune donnée personnelle des visiteurs."
+      ],
+      "image": "images/ledger-agent.png",
+      "link": "https://github.com/yzyazid8-web/ledger-agent",
+      "demo": "https://ledger-agent-web.politebeach-befb1bc3.francecentral.azurecontainerapps.io",
+      "technologies": ["Python", "LangGraph", "Qdrant", "DuckDB", "FastAPI", "Next.js", "Docker", "GitHub Actions", "Azure", "Langfuse"],
+      "category": {"id": "agentic_rag", "name": "RAG agentique"}
+    },
+    {
       "title": "Copilote de ciblage causal — uplift & agent LLM",
       "description": "Copilote qui répond en langage naturel à « qui contacter, avec quel e-mail, pour quel budget ? ». Il estime l'effet causal réel de chaque e-mail, client par client (uplift ; méta-learners S/T/X/DR codés à la main, et inférence causale même sans A/B test via AIPW doublement robuste), puis optimise l'allocation du budget (relaxation lagrangienne codée, avec borne d'optimalité prouvée — 1 M de clients en ~6 s). Un agent LangGraph comprend la demande, choisit lui-même ses outils pour les analyses en plusieurs étapes, demande confirmation avant toute action et explique les résultats : chaque chiffre et chaque verdict sont vérifiés avant affichage, le LLM ne calcule jamais. Industrialisé (tests pytest, MLflow, Docker, CI/CD GitHub Actions) et déployé en agent interactif sur Azure Container Apps.",
       "link": "https://github.com/yzyazid8-web/ciblage-uplift-agents",
